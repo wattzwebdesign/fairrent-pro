@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Development service with hot reload
+  fairground-dev:
+    build:
+      context: .
+      target: development
+    container_name: fairground-wireframe-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    profiles:
+      - dev
+
+  # Production service with nginx
+  fairground-prod:
+    build:
+      context: .
+      target: production
+    container_name: fairground-wireframe-prod
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    profiles:
+      - prod
+    restart: unless-stopped
